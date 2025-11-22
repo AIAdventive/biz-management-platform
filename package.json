@@ -6,7 +6,7 @@
     "seed": "node prisma/seed.js"
   },
   "scripts": {
-    "dev": "nodemon --exec 'next dev -p 3000' --watch src --ext ts,tsx,js,jsx > dev.log 2>&1",
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"nodemon --exec 'next dev -p 3000' --watch src --ext ts,tsx,js,jsx | Tee-Object -FilePath dev.log\"",
     "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
     "start": "NODE_ENV=production node .next/standalone/server.js 2>&1 | tee server.log",
     "lint": "next lint",

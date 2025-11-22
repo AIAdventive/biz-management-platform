@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
@@ -81,6 +82,7 @@ export default function Dashboard() {
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [user, setUser] = useState<any>(null)
   const [company, setCompany] = useState<any>(null)
+  const router = useRouter()
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -255,7 +257,7 @@ export default function Dashboard() {
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => router.push('/projects/new')}>
                 <Plus className="w-4 h-4 mr-2" />
                 New Project
               </Button>
@@ -374,7 +376,7 @@ export default function Dashboard() {
                   <CardDescription>Common tasks and shortcuts</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <Button className="w-full justify-start" variant="outline">
+                  <Button className="w-full justify-start" variant="outline" onClick={() => router.push('/projects/new')}>
                     <Plus className="w-4 h-4 mr-2" />
                     Create New Project
                   </Button>

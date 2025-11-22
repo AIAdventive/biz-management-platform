@@ -36,27 +36,26 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const data = await request.json()
+    const { name, description, budget, clientId, userId, companyId } = await request.json()
+
+    if (!name || !clientId || !userId || !companyId) {
+      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+    }
     
-    const project = await db.project.create({
+    // FIXME: Replace this with a proper session management system to get the user and company IDs from the session.
+    const newProject = await db.project.create({
       data: {
-        name: data.name,
-        description: data.description,
-        clientId: data.clientId,
-        companyId: data.companyId,
-        createdById: data.createdById,
-        budget: data.budget,
-        startDate: data.startDate ? new Date(data.startDate) : null,
-        endDate: data.endDate ? new Date(data.endDate) : null,
-        priority: data.priority || 'MEDIUM',
-        status: data.status || 'PLANNING'
+        name,
+        description,
+        budget,
+        clientId,
+        companyId,
+        createdById: userId,
+        status: 'PLANNING',
       },
-      include: {
-        client: true
-      }
     })
 
-    return NextResponse.json(project)
+    return NextResponse.json(newProject, { status: 201 })
   } catch (error) {
     console.error('Error creating project:', error)
     return NextResponse.json({ error: 'Failed to create project' }, { status: 500 })
