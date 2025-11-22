@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+db/custom.db
 
 # debug
 npm-debug.log*
